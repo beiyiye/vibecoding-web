@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="860" viewBox="0 0 1400 860" role="img" aria-labelledby="title desc">
+  <title id="title">今日热搜技术架构图</title>
+  <desc id="desc">React 前端通过 Express API 获取审核后的 hot.json 数据，后端使用内存缓存并支持部署到 Railway，前端部署到 Vercel。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#08111f"/>
+      <stop offset="0.52" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#101827"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10b981"/>
+      <stop offset="1" stop-color="#84cc16"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset="1" stop-color="#f97316"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto" markerUnits="strokeWidth">
+      <path d="M2,2 L12,7 L2,12 Z" fill="#60a5fa"/>
+    </marker>
+    <style>
+      .title { font: 800 38px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #f8fafc; }
+      .subtitle { font: 500 18px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #94a3b8; }
+      .box-title { font: 800 24px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #f8fafc; }
+      .box-text { font: 500 17px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #cbd5e1; }
+      .small { font: 500 15px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #94a3b8; }
+      .pill { font: 700 15px "Microsoft YaHei", "PingFang SC", Arial, sans-serif; fill: #dbeafe; }
+      .line { stroke: #60a5fa; stroke-width: 4; fill: none; marker-end: url(#arrow); }
+      .soft-line { stroke: #334155; stroke-width: 2; fill: none; stroke-dasharray: 8 8; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="860" fill="url(#bg)"/>
+  <circle cx="1050" cy="90" r="210" fill="#1d4ed8" opacity="0.12"/>
+  <circle cx="170" cy="720" r="260" fill="#0f766e" opacity="0.13"/>
+
+  <text x="90" y="88" class="title">今日热搜 · AI/科技学习版 技术架构图</text>
+  <text x="92" y="126" class="subtitle">前端负责展示与交互，后端负责数据读取、缓存、异常隔离与统一 API 输出</text>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="210" width="270" height="160" rx="22" fill="#111827" stroke="#243244"/>
+    <rect x="90" y="210" width="270" height="8" rx="4" fill="url(#blue)"/>
+    <text x="120" y="262" class="box-title">用户浏览器</text>
+    <text x="120" y="304" class="box-text">访问公网 HTTPS 页面</text>
+    <text x="120" y="336" class="small">桌面 / 平板 / 手机</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="510" y="190" width="330" height="210" rx="24" fill="#111827" stroke="#26364f"/>
+    <rect x="510" y="190" width="330" height="8" rx="4" fill="url(#blue)"/>
+    <text x="545" y="246" class="box-title">React 前端</text>
+    <text x="545" y="288" class="box-text">Vite + TypeScript + CSS</text>
+    <text x="545" y="326" class="small">Hero / SourceTabs / RankList</text>
+    <text x="545" y="356" class="small">BoardPicker + localStorage</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1020" y="190" width="300" height="210" rx="24" fill="#111827" stroke="#26364f"/>
+    <rect x="1020" y="190" width="300" height="8" rx="4" fill="url(#green)"/>
+    <text x="1055" y="246" class="box-title">Express API</text>
+    <text x="1055" y="288" class="box-text">GET /api/hot</text>
+    <text x="1055" y="320" class="box-text">GET /api/hot/:sourceId</text>
+    <text x="1055" y="356" class="small">CORS + JSON 响应</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="1020" y="520" width="300" height="150" rx="22" fill="#111827" stroke="#26364f"/>
+    <rect x="1020" y="520" width="300" height="8" rx="4" fill="url(#amber)"/>
+    <text x="1055" y="574" class="box-title">内存缓存</text>
+    <text x="1055" y="616" class="box-text">Map + TTL 300～600 秒</text>
+    <text x="1055" y="646" class="small">减少重复读盘</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="585" y="540" width="310" height="160" rx="22" fill="#111827" stroke="#26364f"/>
+    <rect x="585" y="540" width="310" height="8" rx="4" fill="url(#green)"/>
+    <text x="620" y="594" class="box-title">hot.json</text>
+    <text x="620" y="636" class="box-text">AI 初稿 + 人工审核</text>
+    <text x="620" y="668" class="small">sources / items / scoreBreakdown</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="90" y="540" width="300" height="160" rx="22" fill="#111827" stroke="#26364f"/>
+    <rect x="90" y="540" width="300" height="8" rx="4" fill="url(#amber)"/>
+    <text x="125" y="594" class="box-title">部署</text>
+    <text x="125" y="636" class="box-text">前端：Vercel</text>
+    <text x="125" y="668" class="box-text">后端：Railway / Render</text>
+  </g>
+
+  <path class="line" d="M360 290 C410 290, 455 290, 510 290"/>
+  <text x="392" y="270" class="pill">访问页面</text>
+
+  <path class="line" d="M840 290 C900 290, 955 290, 1020 290"/>
+  <text x="890" y="270" class="pill">fetch /api/hot</text>
+
+  <path class="line" d="M1170 400 L1170 520"/>
+  <text x="1190" y="468" class="pill">查缓存</text>
+
+  <path class="line" d="M1020 598 C965 598, 945 620, 895 620"/>
+  <text x="925" y="586" class="pill">未命中读 JSON</text>
+
+  <path class="line" d="M895 650 C960 700, 1060 710, 1160 670"/>
+  <text x="930" y="730" class="pill">解析 / 校验 / 写缓存</text>
+
+  <path class="soft-line" d="M240 540 C260 470, 350 420, 520 390"/>
+  <path class="soft-line" d="M240 540 C430 500, 740 455, 1040 395"/>
+  <text x="122" y="748" class="small">上线验收：前后端 HTTPS、CORS 正确、API 可访问、页面可加载数据</text>
+
+  <g>
+    <rect x="500" y="760" width="400" height="48" rx="24" fill="#0f172a" stroke="#1e3a8a"/>
+    <text x="535" y="790" class="small">MVP 不做：爬虫 / 登录 / 数据库 / 官方热榜 API</text>
+  </g>
+</svg>

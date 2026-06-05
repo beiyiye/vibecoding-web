@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>今日热搜 · AI/科技学习版</title>
+  <style>
+    :root {
+      --bg: #0b1018;
+      --bg-2: #111827;
+      --surface: #151b26;
+      --surface-2: #1b2330;
+      --surface-3: #222b3a;
+      --text: #f8fafc;
+      --muted: #a9b4c3;
+      --subtle: #718096;
+      --line: rgba(255, 255, 255, 0.1);
+      --line-strong: rgba(255, 255, 255, 0.18);
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --green: #34d399;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --radius: 16px;
+      --shadow: 0 22px 70px rgba(0, 0, 0, 0.36);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --motion-fast: 180ms;
+      --motion-base: 240ms;
+      --motion-slow: 320ms;
+      --motion-crossfade: 520ms;
+      color-scheme: dark;
+    }
+
+    @property --rank-glow-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    :focus-visible {
+      outline: 2px solid rgba(96, 165, 250, 0.95);
+      outline-offset: 3px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { background: var(--bg); }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% -10%, rgba(59, 130, 246, 0.22), transparent 34rem),
+        radial-gradient(circle at 90% 4%, rgba(52, 211, 153, 0.14), transparent 30rem),
+        linear-gradient(180deg, #090d13 0%, #0f1622 46%, #0b1018 100%);
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      letter-spacing: 0;
+    }
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    .app {
+      width: 100%;
+      margin: 0;
+      padding: 18px 0 34px;
+    }
+
+    .topbar {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      z-index: 80;
+      display: grid;
+      grid-template-columns: minmax(260px, auto) 1fr auto;
+      gap: 18px;
+      align-items: center;
+      width: min(1410px, calc(100vw - 96px));
+      min-height: 66px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.58);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.2);
+      backdrop-filter: blur(18px);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .brand,
+    .top-actions {
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      padding: 0 8px;
+      border-radius: 14px;
+      transition: opacity var(--motion-fast) ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .brand:hover { opacity: 0.92; }
+    }
+
+    .brand-mark,
+    .source-mark {
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      box-shadow: 0 12px 26px rgba(59, 130, 246, 0.28);
+    }
+
+    .brand-text {
+      overflow: hidden;
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      position: relative;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .update-status {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: auto;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.58);
+      animation: pulse-dot 1.6s ease-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .action-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 0 13px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.76);
+      background: rgba(255, 255, 255, 0.06);
+      font-weight: 800;
+      white-space: nowrap;
+      transition:
+        border-color var(--motion-base) ease,
+        background var(--motion-base) ease,
+        color var(--motion-base) ease,
+        box-shadow var(--motion-base) ease,
+        transform var(--motion-base) var(--ease-out);
+    }
+
+    .action-btn::before,
+    .action-btn::after,
+    .tab::before,
+    .tab::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .action-btn::before,
+    .tab::before {
+      inset: 0;
+      border-radius: inherit;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        rgba(59, 130, 246, 0.05) 58%,
+        rgba(129, 140, 248, 0.15) 84%,
+        rgba(167, 139, 250, 0.2) 100%
+      );
+      transition: opacity var(--motion-base) ease;
+    }
+
+    .action-btn::after,
+    .tab::after {
+      top: -8%;
+      bottom: -8%;
+      left: -50%;
+      width: 36%;
+      border-radius: inherit;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.05) 26%,
+        rgba(191, 219, 254, 0.18) 50%,
+        rgba(255, 255, 255, 0.05) 74%,
+        transparent 100%
+      );
+      transform: skewX(-14deg);
+      transition: opacity var(--motion-fast) ease;
+    }
+
+    .action-btn > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .action-btn:hover {
+        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.22);
+      }
+
+      .action-btn:hover::before,
+      .tab:hover::before {
+        opacity: 1;
+        animation: btn-ambient-breathe 2.6s ease-in-out infinite;
+      }
+
+      .action-btn:hover::after,
+      .tab:hover::after {
+        opacity: 1;
+        animation: btn-sheen-sweep 2.4s ease-in-out infinite;
+      }
+    }
+
+    .action-btn:active {
+      transform: translateY(0);
+    }
+
+    .action-btn:hover,
+    .action-btn.active {
+      border-color: rgba(96, 165, 250, 0.5);
+      background: rgba(59, 130, 246, 0.22);
+    }
+
+    #customButton {
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .custom-icon {
+      display: inline-grid;
+      width: 18px;
+      height: 18px;
+      place-items: center;
+    }
+
+    .custom-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .custom-popover {
+      position: absolute;
+      top: 56px;
+      right: 0;
+      visibility: hidden;
+      width: 320px;
+      padding: 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: 18px;
+      background: rgba(17, 24, 39, 0.94);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-8px) scale(0.98);
+      transition:
+        opacity var(--motion-base) var(--ease-out),
+        transform var(--motion-base) var(--ease-out),
+        visibility var(--motion-base) ease;
+    }
+
+    .custom-popover.open {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .popover-title {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .source-check {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.06);
+      transition:
+        background var(--motion-base) ease,
+        border-color var(--motion-base) ease;
+      border: 1px solid transparent;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .source-check:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.08);
+      }
+    }
+
+    .source-check + .source-check { margin-top: 8px; }
+
+    .source-check-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .source-check input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--blue);
+    }
+
+    .source-mark {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 auto;
+      border-radius: 12px;
+      font-size: 13px;
+    }
+
+    .douyin { background: linear-gradient(135deg, #0f172a 12%, #ef4444 58%, #22d3ee); }
+    .bilibili { background: linear-gradient(135deg, #0ea5e9, #67e8f9); }
+    .youtube { background: linear-gradient(135deg, #ef4444, #991b1b); }
+
+    .source-name { display: block; font-weight: 900; }
+    .source-desc { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      margin: -18px 0 0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-bg-stack {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+
+    .hero-bg-stack::before {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        90deg,
+        rgba(5, 8, 13, 0.92) 0%,
+        rgba(7, 12, 19, 0.68) 34%,
+        rgba(7, 12, 19, 0.16) 66%,
+        rgba(7, 12, 19, 0.52) 100%
+      );
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-bg-stack::after {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 2;
+      height: 45%;
+      background: linear-gradient(180deg, transparent, rgba(11, 16, 24, 0.96));
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: var(--banner-bg), linear-gradient(135deg, #132238, #0f172a);
+      background-size: cover, cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity var(--motion-crossfade) var(--ease-out);
+    }
+
+    .hero-bg-layer.is-visible {
+      opacity: 1;
+    }
+
+    .hero-bg-layer.is-front {
+      z-index: 1;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      min-height: 100dvh;
+      padding: 110px 60px 42px;
+    }
+
+    .banner-content {
+      display: grid;
+      align-content: center;
+      max-width: 720px;
+      min-height: 330px;
+      padding-top: 34px;
+    }
+
+    @keyframes page-rise-in {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 28px, 0);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes hero-text-in {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .banner-title {
+      margin: 0;
+      font-size: clamp(34px, 5.4vw, 70px);
+      line-height: 1.03;
+      letter-spacing: 0;
+      text-shadow: 0 12px 32px rgba(0,0,0,0.42);
+    }
+
+    .banner-title.is-revealing {
+      animation: hero-text-in 360ms var(--ease-out) both;
+    }
+
+    .banner-summary {
+      max-width: 680px;
+      margin: 20px 0 0;
+      color: rgba(255,255,255,0.82);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .banner-summary.is-revealing {
+      animation: hero-text-in 360ms var(--ease-out) 60ms both;
+    }
+
+    .load-rise {
+      opacity: 0;
+    }
+
+    body.page-ready .load-rise {
+      animation: page-rise-in 720ms var(--ease-out) forwards;
+    }
+
+    body.page-ready .load-rise--delay-1 { animation-delay: 100ms; }
+    body.page-ready .load-rise--delay-2 { animation-delay: 220ms; }
+    body.page-ready .load-rise--delay-3 { animation-delay: 340ms; }
+    body.page-ready .load-rise--delay-4 { animation-delay: 460ms; }
+
+    .hover-float {
+      will-change: transform;
+    }
+
+    .top-actions,
+    .poster-strip,
+    .rank-list {
+      perspective: 900px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hover-float:hover {
+        transform: translateY(-5px) rotateX(1.5deg);
+      }
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, 40px, 0);
+      transition:
+        opacity 650ms var(--ease-out),
+        transform 650ms var(--ease-out);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .scroll-reveal.is-revealed {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 999px;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.12);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill.hot {
+      color: #111827;
+      border-color: rgba(245, 158, 11, 0.85);
+      background: var(--amber);
+    }
+
+    .poster-strip {
+      display: grid;
+      grid-template-columns: repeat(9, minmax(112px, 1fr));
+      gap: 12px;
+      overflow-x: auto;
+      overflow-y: visible;
+      padding-top: 18px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .poster-strip::-webkit-scrollbar { display: none; }
+
+    .poster {
+      position: relative;
+      isolation: isolate;
+      z-index: 1;
+      min-height: 150px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 13px;
+      background: var(--poster-bg), linear-gradient(135deg, #1f2937, #0f172a);
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.26);
+      opacity: 0.78;
+      transform: translate3d(0, 0, 0) scale(1);
+      transition:
+        transform var(--motion-base) var(--ease-out),
+        box-shadow var(--motion-base) ease,
+        border-color var(--motion-fast) ease,
+        opacity var(--motion-base) ease;
+    }
+
+    .poster.active {
+      opacity: 1;
+      transform: translate3d(0, -3px, 0) scale(1.015);
+      border-color: rgba(96, 165, 250, 0.92);
+      box-shadow:
+        inset 0 0 0 1px rgba(147, 197, 253, 0.42),
+        0 14px 32px rgba(37, 99, 235, 0.32),
+        0 18px 38px rgba(0, 0, 0, 0.3);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .poster.hover-float:hover {
+        z-index: 4;
+        opacity: 0.94;
+        box-shadow:
+          inset 0 0 0 1px rgba(147, 197, 253, 0.3),
+          0 18px 36px rgba(37, 99, 235, 0.28),
+          0 22px 44px rgba(0, 0, 0, 0.28);
+      }
+
+      .poster.active.hover-float:hover {
+        opacity: 1;
+        transform: translate3d(0, -5px, 0) scale(1.015) rotateX(1.5deg);
+        border-color: rgba(147, 197, 253, 0.96);
+      }
+
+      .poster:not(.active).hover-float:hover {
+        transform: translate3d(0, -5px, 0) rotateX(1.5deg);
+        border-color: rgba(191, 219, 254, 0.62);
+      }
+    }
+
+    .poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(
+        from var(--rank-glow-angle),
+        transparent 0deg,
+        transparent 288deg,
+        rgba(96, 165, 250, 0.15) 300deg,
+        rgba(129, 140, 248, 0.95) 318deg,
+        rgba(167, 139, 250, 1) 330deg,
+        rgba(59, 130, 246, 0.85) 342deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--motion-base) ease;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .poster::after {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: inherit;
+      background: linear-gradient(180deg, rgba(0,0,0,0.04), rgba(0,0,0,0.72));
+      content: "";
+      pointer-events: none;
+    }
+
+    .poster.active::before {
+      opacity: 1;
+      animation: rank-border-spin 2.4s linear infinite;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .poster:hover::before {
+        opacity: 1;
+        animation: rank-border-spin 2.4s linear infinite;
+      }
+    }
+
+    .poster.active .poster-title {
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .poster {
+        transition: border-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+        transform: none;
+      }
+
+      .poster.active,
+      .poster:hover {
+        transform: none;
+        opacity: 1;
+      }
+
+      .poster.active::before,
+      .poster:hover::before {
+        animation: none;
+        opacity: 0;
+      }
+
+      .banner-title.is-revealing,
+      .banner-summary.is-revealing {
+        animation: none;
+      }
+    }
+
+    .tab {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      font-weight: 900;
+      white-space: nowrap;
+      cursor: pointer;
+      transition:
+        color var(--motion-base) ease,
+        border-color var(--motion-base) ease,
+        background var(--motion-base) ease,
+        box-shadow var(--motion-base) ease;
+    }
+
+    .tab > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .tab:hover:not(.active) {
+        color: rgba(255, 255, 255, 0.9);
+        border-color: rgba(96, 165, 250, 0.38);
+        background: rgba(59, 130, 246, 0.12);
+      }
+    }
+
+    .tab.active {
+      color: #fff;
+      border-color: rgba(96, 165, 250, 0.62);
+      background: rgba(59, 130, 246, 0.24);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.2);
+    }
+
+    .tab:active:not(.active) {
+      background: rgba(59, 130, 246, 0.16);
+    }
+
+    .poster button {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: inherit;
+    }
+
+    .poster button:focus-visible {
+      outline: 2px solid rgba(147, 197, 253, 0.95);
+      outline-offset: -2px;
+    }
+
+    .poster-info {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .poster-title {
+      display: -webkit-box;
+      min-height: 39px;
+      margin-top: 0;
+      overflow: hidden;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.45;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+
+    .content {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      max-width: 1410px;
+      margin: -18px auto 0;
+      padding: 30px 48px 0;
+    }
+
+    .rank-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 0 0;
+    }
+
+    .rank-heading h2 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .rank-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .source-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .source-tabs::-webkit-scrollbar { display: none; }
+
+    .rank-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .rank-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,0.055);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.18);
+      opacity: 1;
+      transform: translateY(0);
+      transition:
+        border-color var(--motion-base) ease,
+        background var(--motion-base) ease,
+        box-shadow var(--motion-base) ease,
+        transform var(--motion-base) var(--ease-out),
+        opacity var(--motion-base) var(--ease-out);
+      transition-delay: var(--stagger-delay, 0ms);
+    }
+
+    .rank-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      padding: 1px;
+      background: conic-gradient(
+        from var(--rank-glow-angle),
+        transparent 0deg,
+        transparent 288deg,
+        rgba(96, 165, 250, 0.15) 300deg,
+        rgba(129, 140, 248, 0.95) 318deg,
+        rgba(167, 139, 250, 1) 330deg,
+        rgba(59, 130, 246, 0.85) 342deg,
+        transparent 360deg
+      );
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--motion-base) ease;
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .rank-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(ellipse 88% 58% at 50% 112%, rgba(129, 140, 248, 0.34) 0%, rgba(139, 92, 246, 0.18) 34%, transparent 72%),
+        linear-gradient(180deg, transparent 58%, rgba(96, 165, 250, 0.07) 82%, rgba(167, 139, 250, 0.22) 100%);
+      transition: opacity 420ms ease;
+    }
+
+    .rank-card.is-entering {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .rank-card:hover {
+        border-color: rgba(96, 165, 250, 0.34);
+        background: rgba(255, 255, 255, 0.075);
+        transform: translateY(-5px);
+        box-shadow:
+          0 0 0 1px rgba(96, 165, 250, 0.1),
+          0 8px 24px rgba(59, 130, 246, 0.14),
+          0 18px 42px rgba(99, 102, 241, 0.22),
+          0 28px 58px rgba(139, 92, 246, 0.34);
+        transition-delay: 0ms;
+      }
+
+      .rank-card:hover::before {
+        opacity: 1;
+        animation: rank-border-spin 2.4s linear infinite;
+      }
+
+      .rank-card:hover::after {
+        opacity: 1;
+      }
+    }
+
+    @keyframes rank-border-spin {
+      to { --rank-glow-angle: 360deg; }
+    }
+
+    @keyframes btn-ambient-breathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes btn-sheen-sweep {
+      0% { left: -50%; }
+      100% { left: 115%; }
+    }
+
+    .rank-card:focus-within {
+      border-color: rgba(96, 165, 250, 0.42);
+      box-shadow:
+        0 0 0 1px rgba(96, 165, 250, 0.16),
+        0 14px 34px rgba(59, 130, 246, 0.18),
+        0 18px 40px rgba(139, 92, 246, 0.12);
+    }
+
+    .rank-row {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 172px;
+      gap: 16px;
+      align-items: center;
+      min-height: 78px;
+      padding: 15px 18px;
+    }
+
+    .rank-num {
+      color: var(--subtle);
+      font-size: 22px;
+      font-weight: 950;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .rank-num.top { color: var(--amber); }
+
+    .item-title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      margin-bottom: 8px;
+    }
+
+    .mini-source {
+      width: 28px;
+      height: 28px;
+      flex: 0 0 auto;
+      border-radius: 9px;
+      font-size: 11px;
+    }
+
+    .item-title {
+      overflow: hidden;
+      font-size: 17px;
+      font-weight: 900;
+      line-height: 1.4;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      transition: color var(--motion-fast) ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .item-title:hover { color: #93c5fd; }
+    }
+
+    .external {
+      color: var(--subtle);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 23px;
+      padding: 0 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .tag.type {
+      color: #bfdbfe;
+      border-color: rgba(59,130,246,0.28);
+      background: rgba(59,130,246,0.14);
+    }
+
+    .score-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .rating-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .star-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: rgba(255,255,255,0.18);
+      font-size: 20px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .star-rating .filled {
+      color: var(--amber);
+    }
+
+    .empty {
+      display: none;
+      padding: 46px 18px;
+      border: 1px dashed var(--line-strong);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .empty.show { display: block; }
+
+    .footer {
+      max-width: 1180px;
+      margin: 28px auto 0;
+      padding: 18px 0;
+      color: var(--subtle);
+      font-size: 13px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .live-dot { animation: none; }
+
+      .load-rise {
+        opacity: 1;
+        animation: none !important;
+      }
+
+      .scroll-reveal,
+      .scroll-reveal.is-revealed {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .hero-bg-stack {
+        transform: none !important;
+      }
+
+      .hover-float:hover {
+        transform: none !important;
+      }
+
+      .action-btn,
+      .tab,
+      .rank-card,
+      .rank-card::before,
+      .rank-card::after,
+      .poster::before,
+      .action-btn::before,
+      .action-btn::after,
+      .tab::before,
+      .tab::after,
+      .banner-title,
+      .banner-summary,
+      .hero-bg-layer,
+      .custom-popover,
+      .poster {
+        transition: none !important;
+        animation: none !important;
+      }
+
+      .banner-title,
+      .banner-summary {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .rank-card.is-entering {
+        opacity: 1;
+        transform: none;
+      }
+
+      .rank-card:hover {
+        transform: none !important;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        position: absolute;
+        grid-template-columns: 1fr auto;
+        width: calc(100vw - 28px);
+        border-radius: 22px;
+      }
+      .brand { width: auto; }
+      .update-status { display: none; }
+
+      .hero { min-height: 100dvh; }
+      .hero-inner { min-height: 100dvh; padding: 98px 22px 30px; }
+      .banner-content { min-height: 300px; }
+      .poster-strip { grid-template-columns: repeat(9, 128px); }
+      .content { margin-top: 0; }
+      .rank-row { grid-template-columns: 46px minmax(0, 1fr); }
+      .score-wrap { grid-column: 2 / 3; justify-content: flex-start; }
+      .source-tabs { width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .app { padding: 12px 0 26px; }
+      .topbar { top: 12px; left: 14px; right: 14px; width: auto; transform: none; }
+      .brand-text { display: none; }
+      .content { padding: 24px 14px 0; }
+      .action-btn { min-height: 42px; padding: 0 12px; }
+      .custom-popover { right: 0; width: min(320px, calc(100vw - 28px)); }
+      .hero { margin: -12px 0 0; min-height: 100dvh; }
+      .hero-inner { min-height: 100dvh; padding: 88px 18px 22px; }
+      .banner-content { min-height: 310px; }
+      .banner-title { font-size: 36px; }
+      .banner-summary { font-size: 14px; }
+      .rank-toolbar { align-items: flex-start; flex-direction: column; }
+      .rank-heading h2 { font-size: 24px; }
+      .rank-row { padding: 13px 12px; }
+      .item-title { white-space: normal; }
+      .score-wrap { align-items: flex-start; flex-direction: column; gap: 5px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="今日热搜首页">
+        <span class="brand-mark">AI</span>
+        <span class="brand-text">今日热搜 · AI/科技学习版</span>
+      </a>
+
+      <div class="update-status">
+        <span class="live-dot"></span>
+        <span>更新于 2026-05-29 23:26</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="action-btn hover-float load-rise load-rise--delay-3" id="customButton" type="button" aria-expanded="false">
+          <span class="custom-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h10" />
+              <path d="M18 7h2" />
+              <path d="M16 5v4" />
+              <path d="M4 17h2" />
+              <path d="M10 17h10" />
+              <path d="M8 15v4" />
+            </svg>
+          </span>
+          自定义看板
+        </button>
+        <div class="custom-popover" id="customPopover" aria-label="自定义数据源">
+          <p class="popover-title">选择展示的数据源</p>
+          <div id="sourceChecks"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero" aria-labelledby="bannerTitle">
+      <div class="hero-bg-stack" aria-hidden="true">
+        <div class="hero-bg-layer is-visible is-front" id="heroBgA"></div>
+        <div class="hero-bg-layer" id="heroBgB"></div>
+      </div>
+      <div class="hero-inner">
+        <div class="banner-content">
+          <h1 class="banner-title load-rise load-rise--delay-1" id="bannerTitle"></h1>
+          <p class="banner-summary load-rise load-rise--delay-2" id="bannerSummary"></p>
+        </div>
+        <div class="poster-strip load-rise load-rise--delay-4" id="posterStrip" aria-label="各来源前三名轮播"></div>
+      </div>
+    </section>
+
+    <section class="content scroll-reveal" aria-labelledby="rankHeading">
+      <div class="rank-toolbar">
+        <div class="rank-heading">
+          <h2 id="rankHeading">热点排行榜</h2>
+          <p id="rankMeta">每个来源默认展示前 5 条，可展开查看完整 10 条。</p>
+        </div>
+        <div>
+          <div class="source-tabs" id="sourceTabs"></div>
+        </div>
+      </div>
+
+      <div class="rank-list" id="rankList"></div>
+      <div class="empty" id="emptyState">当前筛选暂无内容，请恢复数据源或切换用户视角。</div>
+    </section>
+
+    <footer class="footer">
+      本站为 Vibe Coding 学习项目，数据为 Mock 示例；综合分由影响力、讨论热度、时效性、信源权威四项相加，不代表平台官方实时热榜。
+    </footer>
+  </main>
+
+  <script>
+    const fakeImages = [
+      "linear-gradient(135deg, rgba(12,19,34,.18), rgba(4,120,87,.1)), radial-gradient(circle at 72% 42%, rgba(59,130,246,.88), transparent 0 10%, rgba(34,211,238,.62) 10% 18%, transparent 19%), linear-gradient(120deg, #0f172a 0%, #1e3a8a 48%, #0f766e 100%)",
+      "linear-gradient(135deg, rgba(0,0,0,.06), rgba(0,0,0,.14)), radial-gradient(circle at 34% 34%, rgba(244,63,94,.86), transparent 0 13%, rgba(245,158,11,.66) 13% 22%, transparent 23%), linear-gradient(125deg, #171717 0%, #7f1d1d 50%, #0e7490 100%)",
+      "linear-gradient(135deg, rgba(15,23,42,.1), rgba(15,23,42,.24)), repeating-linear-gradient(115deg, rgba(255,255,255,.12) 0 2px, transparent 2px 22px), linear-gradient(135deg, #312e81, #2563eb 52%, #111827)",
+      "linear-gradient(135deg, rgba(0,0,0,.1), rgba(0,0,0,.2)), radial-gradient(circle at 72% 30%, rgba(125,211,252,.8), transparent 0 16%, rgba(59,130,246,.48) 17% 31%, transparent 32%), linear-gradient(135deg, #0f172a, #075985 50%, #0f766e)",
+      "linear-gradient(135deg, rgba(0,0,0,.14), rgba(0,0,0,.18)), repeating-linear-gradient(90deg, rgba(255,255,255,.09) 0 1px, transparent 1px 42px), linear-gradient(135deg, #1e1b4b, #4c1d95 48%, #0f172a)",
+      "linear-gradient(135deg, rgba(15,23,42,.14), rgba(15,23,42,.28)), radial-gradient(circle at 28% 30%, rgba(34,197,94,.72), transparent 0 14%, rgba(14,165,233,.42) 15% 28%, transparent 29%), linear-gradient(135deg, #064e3b, #0f172a 72%)",
+      "linear-gradient(135deg, rgba(0,0,0,.08), rgba(0,0,0,.2)), radial-gradient(circle at 72% 34%, rgba(248,113,113,.78), transparent 0 13%, rgba(251,191,36,.62) 14% 25%, transparent 26%), linear-gradient(135deg, #450a0a, #991b1b 44%, #111827)",
+      "linear-gradient(135deg, rgba(0,0,0,.08), rgba(0,0,0,.22)), repeating-linear-gradient(45deg, rgba(255,255,255,.1) 0 1px, transparent 1px 26px), linear-gradient(135deg, #111827, #be123c 48%, #7c2d12)",
+      "linear-gradient(135deg, rgba(0,0,0,.08), rgba(0,0,0,.2)), radial-gradient(circle at 30% 36%, rgba(96,165,250,.7), transparent 0 18%, rgba(168,85,247,.48) 19% 32%, transparent 33%), linear-gradient(135deg, #0f172a, #581c87 52%, #1e293b)"
+    ];
+
+    const sources = [
+      {
+        id: "douyin",
+        name: "抖音",
+        mark: "抖",
+        markClass: "douyin",
+        desc: "短视频与创作者讨论热点",
+        gradient: "linear-gradient(135deg, #101827 0%, #263a63 38%, #8f2f3e 70%, #0d9488 100%)",
+        items: [
+          row(1, "普通人用 AI 做短视频脚本的完整流程", 86, [26,25,18,17], "视频", ["AI 工具", "内容创作"], ["AI 学习者"], "展示 AI 工具进入短视频生产流程的方式，适合观察工具落地和内容工作流变化。", 0),
+          row(2, "AI 数字人带货模板爆火，低成本直播还能走多远", 82, [25,24,17,16], "视频", ["AI 商业化", "数字人"], ["独立开发者", "AI 学习者"], "数字人直播仍然有讨论度，但需要区分真实成交价值与工具营销噪声。", 1),
+          row(3, "一条提示词生成 30 个小红书封面方案", 78, [21,26,16,15], "视频", ["提示词", "设计工具"], ["AI 学习者"], "适合作为 AI 辅助设计工作流案例，重点看流程是否可复制。", 2),
+          row(4, "剪映 AI 功能更新后，视频剪辑门槛继续降低", 74, [22,20,17,15], "视频", ["视频工具", "AI 产品"], ["AI 学习者", "独立开发者"], "平台级工具更新会改变创作者生产方式，也适合观察产品集成策略。"),
+          row(5, "用 AI 做课程大纲，知识付费团队开始批量试水", 71, [20,21,15,15], "视频", ["知识付费", "内容生产"], ["独立开发者"], "反映 AI 在课程生产前期的提效场景，但质量仍需要人工审核。"),
+          row(6, "AI 老照片修复教程再次上热门", 68, [16,24,14,14], "视频", ["图像工具", "大众应用"], ["AI 学习者"], "大众化场景传播强，适合观察 AI 工具如何被普通用户接受。"),
+          row(7, "本地部署大模型被做成三分钟教程", 65, [20,17,13,15], "视频", ["本地模型", "教程"], ["独立开发者", "AI 学习者"], "技术内容被短视频化，降低入门门槛，但需要补充可靠文档验证。"),
+          row(8, "AI 生成 PPT 模板对比：谁更适合汇报场景", 62, [17,18,13,14], "视频", ["办公工具", "AI 产品"], ["AI 学习者"], "工具横评适合快速了解产品差异，但结论受样例影响较大。"),
+          row(9, "小团队用 AI 客服处理售前咨询的真实记录", 59, [18,15,12,14], "视频", ["AI 客服", "小团队"], ["独立开发者"], "接近小产品落地场景，适合观察自动化边界。"),
+          row(10, "AI 写小说账号涨粉案例复盘", 55, [14,18,11,12], "视频", ["内容创作", "AI 写作"], ["AI 学习者"], "传播性较强，但商业价值和长期质量需要谨慎判断。")
+        ]
+      },
+      {
+        id: "bilibili",
+        name: "B站",
+        mark: "B",
+        markClass: "bilibili",
+        desc: "长视频教程、评测与技术分享",
+        gradient: "linear-gradient(135deg, #082f49 0%, #075985 34%, #0e7490 58%, #111827 100%)",
+        items: [
+          row(1, "从零搭一个 AI Agent 项目：需求、工具链和部署", 88, [28,23,18,19], "视频", ["AI Agent", "项目实战"], ["独立开发者", "AI 学习者"], "完整项目型内容对学习者更有参考价值，适合拆解开发流程。", 3),
+          row(2, "Claude Code 与 Cursor 的真实开发体验对比", 83, [24,26,16,17], "视频", ["AI 编程", "开发工具"], ["独立开发者"], "工具对比有高讨论度，适合判断不同 AI IDE 的适用场景。", 4),
+          row(3, "大模型 RAG 知识库入门：不要只看 Demo", 80, [25,20,16,19], "视频", ["RAG", "大模型"], ["独立开发者", "AI 学习者"], "提醒关注数据质量、检索策略和评估方法，具备较强实践意义。", 5),
+          row(4, "AI 产品协作：从需求到原型如何分工", 75, [21,20,15,19], "视频", ["产品实践", "AI 协作"], ["AI 学习者"], "能帮助理解 AI 如何进入产品设计流程，但不把学习价值做成单独评分。"),
+          row(5, "开源模型本地推理性能横评", 72, [22,17,14,19], "视频", ["开源模型", "本地部署"], ["独立开发者"], "技术评测适合做选型参考，需要关注测试环境和样本公平性。"),
+          row(6, "用 Vercel 快速部署 AI 工具站的坑点复盘", 69, [20,16,14,19], "视频", ["部署", "工具站"], ["独立开发者"], "与 MVP 上线路径相关，适合提前了解静态部署和接口限制。"),
+          row(7, "AI 搜索产品为什么越来越像知识工作台", 66, [19,17,13,17], "视频", ["AI 搜索", "产品趋势"], ["AI 学习者", "独立开发者"], "适合观察搜索、摘要、知识管理的产品融合趋势。"),
+          row(8, "提示词工程是否已经过时了", 63, [18,18,12,15], "视频", ["提示词", "观点讨论"], ["AI 学习者"], "讨论性强，但需要区分标题观点和可执行方法。"),
+          row(9, "把 Obsidian 改造成 AI 学习系统", 60, [16,16,12,16], "视频", ["知识管理", "AI 工作流"], ["AI 学习者"], "适合借鉴个人知识管理方案，但产品化价值待验证。"),
+          row(10, "小白如何判断一个 AI 工具是不是噱头", 58, [15,17,11,15], "视频", ["AI 工具", "判断方法"], ["AI 学习者"], "主题贴合学习者，但内容质量依赖案例深度。")
+        ]
+      },
+      {
+        id: "youtube",
+        name: "YouTube",
+        mark: "YT",
+        markClass: "youtube",
+        desc: "海外 AI 产品、开发者和创业讨论",
+        gradient: "linear-gradient(135deg, #450a0a 0%, #991b1b 34%, #1e293b 70%, #111827 100%)",
+        items: [
+          row(1, "Building a SaaS with AI coding agents in one weekend", 87, [27,24,17,19], "视频", ["AI 编程", "SaaS"], ["独立开发者"], "海外独立开发者视角强，适合观察 AI 编程如何改变 MVP 速度。", 6),
+          row(2, "Open source AI tools every developer should watch", 84, [26,22,17,19], "视频", ["开源项目", "开发工具"], ["独立开发者", "AI 学习者"], "聚焦工具生态，适合筛选后续可接入 GitHub Trending 的候选方向。", 7),
+          row(3, "The new workflow for AI product prototyping", 79, [23,21,16,19], "视频", ["产品原型", "AI 协作"], ["AI 学习者", "独立开发者"], "和当前项目方法论高度相关，适合对照高保真原型流程。", 8),
+          row(4, "RAG apps are harder than demos suggest", 76, [24,18,15,19], "视频", ["RAG", "工程实践"], ["独立开发者"], "指出真实应用中的评估、延迟和数据维护问题，工程价值较高。"),
+          row(5, "AI newsletters and personal research dashboards", 72, [20,19,14,19], "视频", ["资讯聚合", "研究工作流"], ["AI 学习者"], "可作为本项目后续形态参考，尤其是从榜单转向个人研究台的可能性。"),
+          row(6, "How founders use AI to validate product ideas", 69, [21,16,14,18], "视频", ["创业", "产品验证"], ["独立开发者"], "适合观察 AI 在需求验证和快速试错中的角色。"),
+          row(7, "Local LLM setup for beginners", 66, [18,17,13,18], "视频", ["本地模型", "入门教程"], ["AI 学习者"], "基础教程类内容稳定有需求，但需要结合最新工具链验证。"),
+          row(8, "Designing trust signals for AI products", 64, [18,16,12,18], "视频", ["AI 产品", "可信度"], ["独立开发者", "AI 学习者"], "与评分拆解、来源说明等页面设计相关，值得作为产品设计参考。"),
+          row(9, "What changed in AI search this month", 61, [17,16,12,16], "视频", ["AI 搜索", "行业趋势"], ["AI 学习者"], "月度总结适合快速了解趋势，但需要核对信息时效。"),
+          row(10, "No-code AI automation for small teams", 57, [15,15,11,16], "视频", ["自动化", "小团队"], ["独立开发者"], "落地场景清晰，但需要区分演示流程和真实成本。")
+        ]
+      }
+    ];
+
+    const storageKey = "ai-hot-board-selected-sources-v2";
+    const initialSelected = loadSelected();
+    const state = {
+      activeSource: initialSelected[0],
+      bannerIndex: 0,
+      selected: initialSelected
+    };
+
+    let bannerTimer = null;
+    let bannerHasRendered = false;
+    let posterStripKey = "";
+    let heroBgActive = null;
+    let heroBgIdle = null;
+    let heroBgSwapTimer = null;
+
+    const CROSSFADE_MS = 520;
+
+    const prefersReducedMotion = () =>
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function initHeroBgLayers() {
+      heroBgActive = document.getElementById("heroBgA");
+      heroBgIdle = document.getElementById("heroBgB");
+    }
+
+    function applyHeroLayerBg(layer, image) {
+      layer.style.setProperty("--banner-bg", image);
+    }
+
+    function setBannerBg(image, animate) {
+      if (!heroBgActive || !heroBgIdle) initHeroBgLayers();
+      const front = heroBgActive;
+      const back = heroBgIdle;
+
+      front.classList.remove("is-front");
+      back.classList.remove("is-front");
+
+      if (!animate) {
+        applyHeroLayerBg(front, image);
+        applyHeroLayerBg(back, image);
+        front.classList.add("is-visible", "is-front");
+        back.classList.remove("is-visible");
+        return;
+      }
+
+      applyHeroLayerBg(back, image);
+      back.classList.add("is-visible", "is-front");
+      front.classList.remove("is-visible");
+
+      clearTimeout(heroBgSwapTimer);
+      heroBgSwapTimer = window.setTimeout(() => {
+        front.classList.remove("is-front");
+        back.classList.add("is-front");
+        heroBgActive = back;
+        heroBgIdle = front;
+      }, CROSSFADE_MS);
+    }
+
+    function updateBannerText(title, summary, animate) {
+      const titleEl = document.getElementById("bannerTitle");
+      const summaryEl = document.getElementById("bannerSummary");
+
+      titleEl.textContent = title;
+      summaryEl.textContent = summary;
+
+      if (!animate) return;
+
+      titleEl.classList.remove("is-revealing");
+      summaryEl.classList.remove("is-revealing");
+      void titleEl.offsetWidth;
+      titleEl.classList.add("is-revealing");
+      summaryEl.classList.add("is-revealing");
+    }
+
+    function getPosterStripKey(items) {
+      return items.map(item => `${item.source.id}-${item.rank}`).join("|");
+    }
+
+    function renderPosterStrip(items, forceRebuild = false) {
+      const strip = document.getElementById("posterStrip");
+      const key = getPosterStripKey(items);
+
+      if (!forceRebuild && key === posterStripKey && strip.children.length === items.length) {
+        return;
+      }
+
+      posterStripKey = key;
+      strip.innerHTML = items.map((item, index) => `
+        <article class="poster hover-float ${index === state.bannerIndex ? "active" : ""}" style="--poster-bg:${item.image}">
+          <button type="button" data-banner="${index}" aria-label="查看 ${item.title}"></button>
+          <div class="poster-info">
+            <div class="poster-title">${item.title}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function updatePosterActive({ scrollPoster = false } = {}) {
+      const strip = document.getElementById("posterStrip");
+      strip.querySelectorAll(".poster").forEach((poster, index) => {
+        poster.classList.toggle("active", index === state.bannerIndex);
+      });
+
+      if (!scrollPoster) return;
+
+      const activePoster = strip.querySelector(".poster.active");
+      if (!activePoster) return;
+
+      const hero = document.querySelector(".hero");
+      if (!hero) return;
+
+      const heroRect = hero.getBoundingClientRect();
+      const heroVisible = heroRect.bottom > 0 && heroRect.top < window.innerHeight;
+      if (!heroVisible) return;
+
+      activePoster.scrollIntoView({
+        behavior: prefersReducedMotion() ? "auto" : "smooth",
+        inline: "center",
+        block: "nearest"
+      });
+    }
+
+    function updateBannerSlide({ scrollPoster = false } = {}) {
+      const items = bannerItems();
+      if (!items.length) return;
+      if (state.bannerIndex >= items.length) state.bannerIndex = 0;
+
+      const current = items[state.bannerIndex];
+      const reduced = prefersReducedMotion();
+      const animateBg = bannerHasRendered && !reduced;
+      const animateText = bannerHasRendered && !reduced;
+
+      setBannerBg(current.image, animateBg);
+      updateBannerText(current.title, current.summary, animateText);
+      updatePosterActive({ scrollPoster });
+
+      bannerHasRendered = true;
+    }
+
+    function row(rank, title, score, parts, itemType, tags, audiences, summary, imageIndex) {
+      return {
+        rank, title, score, itemType, tags, audiences, summary,
+        image: fakeImages[(imageIndex ?? rank - 1) % fakeImages.length],
+        url: "#",
+        breakdown: { impact: parts[0], discussion: parts[1], timeliness: parts[2], authority: parts[3] }
+      };
+    }
+
+    function loadSelected() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (error) {
+        localStorage.removeItem(storageKey);
+      }
+      return sources.map(source => source.id);
+    }
+
+    function saveSelected() {
+      localStorage.setItem(storageKey, JSON.stringify(state.selected));
+    }
+
+    function selectedSources() {
+      return sources.filter(source => state.selected.includes(source.id));
+    }
+
+    function bannerItems() {
+      return selectedSources().flatMap(source => source.items.slice(0, 3).map(item => ({ ...item, source })));
+    }
+
+    function listedItems() {
+      const sourceSet = sources.filter(source => source.id === state.activeSource && state.selected.includes(source.id));
+      return sourceSet
+        .flatMap(source => source.items.map(item => ({ ...item, source })))
+        .map(item => ({ ...item, displayRank: item.rank }));
+    }
+
+    function renderCustomSources() {
+      const root = document.getElementById("sourceChecks");
+      root.innerHTML = sources.map(source => `
+        <label class="source-check">
+          <span class="source-check-left">
+            <span class="source-mark ${source.markClass}">${source.mark}</span>
+            <span>
+              <span class="source-name">${source.name}</span>
+              <span class="source-desc">${source.desc}</span>
+            </span>
+          </span>
+          <input type="checkbox" value="${source.id}" ${state.selected.includes(source.id) ? "checked" : ""} />
+        </label>
+      `).join("");
+      root.querySelectorAll("input").forEach(input => {
+        input.addEventListener("change", () => {
+          const next = Array.from(root.querySelectorAll("input:checked")).map(el => el.value);
+          if (!next.length) {
+            input.checked = true;
+            return;
+          }
+          state.selected = next;
+          if (!state.selected.includes(state.activeSource)) state.activeSource = state.selected[0];
+          state.bannerIndex = 0;
+          saveSelected();
+          render();
+        });
+      });
+    }
+
+    function renderBanner({ rebuildPosters = false } = {}) {
+      const items = bannerItems();
+      if (!items.length) return;
+      if (state.bannerIndex >= items.length) state.bannerIndex = 0;
+      renderPosterStrip(items, rebuildPosters);
+      updateBannerSlide();
+    }
+
+    function renderTabs() {
+      const root = document.getElementById("sourceTabs");
+      root.innerHTML = selectedSources().map(source => `
+          <button class="tab ${state.activeSource === source.id ? "active" : ""}" type="button" data-source="${source.id}">
+            <span class="source-mark mini-source ${source.markClass}">${source.mark}</span>${source.name}
+          </button>
+        `).join("");
+      root.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          state.activeSource = button.dataset.source;
+          renderRank();
+          renderTabs();
+        });
+      });
+    }
+
+    function renderRank() {
+      const items = listedItems();
+      const visible = items.slice(0, 10);
+      const root = document.getElementById("rankList");
+      const empty = document.getElementById("emptyState");
+      const currentSource = sources.find(source => source.id === state.activeSource);
+      document.getElementById("rankHeading").textContent = `${currentSource ? currentSource.name : "当前来源"}热点排行榜`;
+      document.getElementById("rankMeta").textContent = `${selectedSources().length} 个已选来源 · 当前来源 ${items.length} 条内容 · 每日人工审核更新`;
+      empty.classList.toggle("show", !items.length);
+      root.innerHTML = visible.map((item, index) => {
+        const key = `${item.source.id}-${item.rank}`;
+        return `
+          <article class="rank-card scroll-reveal" data-key="${key}" style="--reveal-delay: ${Math.min(index * 60, 420)}ms">
+            <div class="rank-row">
+              <div class="rank-num ${item.displayRank <= 3 ? "top" : ""}">${String(item.displayRank).padStart(2, "0")}</div>
+              <div>
+                <div class="item-title-line">
+                  <a class="item-title" href="${item.url}" target="_blank" rel="noopener noreferrer">${item.title}</a>
+                  <span class="external">↗</span>
+                </div>
+                <div class="tags">
+                  <span class="tag type">${item.itemType}</span>
+                  ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
+                </div>
+              </div>
+              <div class="score-wrap">
+                <span class="rating-label">推荐</span>
+                ${stars(item.score)}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      initScrollReveal();
+    }
+
+    let scrollRevealObserver = null;
+
+    function initScrollReveal() {
+      const targets = document.querySelectorAll(".scroll-reveal:not(.is-revealed)");
+
+      if (prefersReducedMotion()) {
+        targets.forEach(el => el.classList.add("is-revealed"));
+        return;
+      }
+
+      if (!scrollRevealObserver) {
+        scrollRevealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-revealed");
+            scrollRevealObserver.unobserve(entry.target);
+          });
+        }, { threshold: 0.08, rootMargin: "0px 0px 8% 0px" });
+      }
+
+      targets.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        const visibleHeight = Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+        if (visibleHeight > 0 && visibleHeight >= Math.min(rect.height, 48)) {
+          el.classList.add("is-revealed");
+          scrollRevealObserver?.unobserve(el);
+          return;
+        }
+        scrollRevealObserver.observe(el);
+      });
+    }
+
+    function initScrollParallax() {
+      const heroStack = document.querySelector(".hero-bg-stack");
+      if (!heroStack || prefersReducedMotion()) return;
+
+      let ticking = false;
+      window.addEventListener("scroll", () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const maxOffset = window.innerHeight * 0.45;
+          const offset = Math.min(window.scrollY * 0.16, maxOffset);
+          heroStack.style.transform = offset > 0 ? `translate3d(0, ${offset}px, 0)` : "";
+          initScrollReveal();
+          ticking = false;
+        });
+      }, { passive: true });
+    }
+
+    /** 星级规则见 PRD.md F2.1；React 实现请原样复用 */
+    function stars(score) {
+      const filled = Math.max(1, Math.min(5, Math.round(score / 20)));
+      return `
+        <span class="star-rating" aria-label="推荐 ${filled} 星">
+          ${Array.from({ length: 5 }, (_, index) => `<span class="${index < filled ? "filled" : ""}">★</span>`).join("")}
+        </span>
+      `;
+    }
+
+    function restartBannerTimer() {
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => {
+        const items = bannerItems();
+        if (!items.length) return;
+        state.bannerIndex = (state.bannerIndex + 1) % items.length;
+        updateBannerSlide();
+      }, 5000);
+    }
+
+    function render() {
+      renderCustomSources();
+      renderBanner({ rebuildPosters: true });
+      renderTabs();
+      renderRank();
+      restartBannerTimer();
+    }
+
+    document.getElementById("customButton").addEventListener("click", () => {
+      const popover = document.getElementById("customPopover");
+      const open = !popover.classList.contains("open");
+      popover.classList.toggle("open", open);
+      document.getElementById("customButton").classList.toggle("active", open);
+      document.getElementById("customButton").setAttribute("aria-expanded", String(open));
+    });
+
+    document.addEventListener("click", (event) => {
+      const popover = document.getElementById("customPopover");
+      const button = document.getElementById("customButton");
+      if (!popover.contains(event.target) && !button.contains(event.target)) {
+        popover.classList.remove("open");
+        button.classList.remove("active");
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    document.getElementById("posterStrip").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-banner]");
+      if (!button) return;
+      state.bannerIndex = Number(button.dataset.banner);
+      updateBannerSlide({ scrollPoster: true });
+      restartBannerTimer();
+    });
+
+    render();
+
+    requestAnimationFrame(() => {
+      document.body.classList.add("page-ready");
+      initScrollReveal();
+      initScrollParallax();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Dependencies & build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+
+# Browser automation profiles (local only)
+.chrome-profile/
+.edge-profile/
+
+# Optional local tooling
+.vercel/
+.railway/
