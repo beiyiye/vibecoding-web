@@ -495,9 +495,7 @@ a {
 }
 
 .banner-content:hover .banner-title {
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.1em;
+  color: var(--cyan);
 }
 
 .banner-title {
@@ -603,7 +601,7 @@ a {
 .poster button {
   position: absolute;
   inset: 0;
-  z-index: 4;
+  z-index: 2;
   border: 0;
   border-radius: inherit;
   background: transparent;
@@ -615,7 +613,16 @@ a {
   bottom: 10px;
   left: 10px;
   z-index: 3;
-  pointer-events: none;
+  pointer-events: auto;
+}
+
+.poster-link {
+  display: block;
+  border-radius: 8px;
+}
+
+.poster-link:hover .poster-title {
+  color: var(--cyan);
 }
 
 .poster-empty {

@@ -5,8 +5,10 @@ import type { HotPayload } from '../types/hot';
 export function useHotData() {
   const [data, setData] = useState<HotPayload | null>(null);
   const dataRef = useRef<HotPayload | null>(null);
+  const refreshedTimerRef = useRef<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
+  const [refreshedAt, setRefreshedAt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const fetchData = useCallback((options: { refresh?: boolean } = {}) => {
@@ -22,6 +24,13 @@ export function useHotData() {
         if (!active) return;
         dataRef.current = payload;
         setData(payload);
+        if (hasData && options.refresh) {
+          setRefreshedAt(Date.now());
+          if (refreshedTimerRef.current) {
+            window.clearTimeout(refreshedTimerRef.current);
+          }
+          refreshedTimerRef.current = window.setTimeout(() => setRefreshedAt(null), 2200);
+        }
         setError(null);
       })
       .catch(() => {
@@ -48,9 +57,17 @@ export function useHotData() {
     };
   }, []);
 
-  useEffect(() => fetchData(), [fetchData]);
+  useEffect(() => {
+    const cleanup = fetchData();
+    return () => {
+      cleanup?.();
+      if (refreshedTimerRef.current) {
+        window.clearTimeout(refreshedTimerRef.current);
+      }
+    };
+  }, [fetchData]);
 
   const refresh = useCallback(() => fetchData({ refresh: true }), [fetchData]);
 
-  return { data, loading, refreshing, error, retry: refresh };
+  return { data, loading, refreshing, refreshedAt, error, retry: refresh };
 }

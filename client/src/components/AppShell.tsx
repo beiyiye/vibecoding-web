@@ -14,7 +14,7 @@ import { RankList } from './RankList';
 import { SourceTabs } from './SourceTabs';
 
 export function AppShell() {
-  const { data, loading, refreshing, error, retry } = useHotData();
+  const { data, loading, refreshing, refreshedAt, error, retry } = useHotData();
   const sources = data?.sources ?? [];
   const { selectedSourceIds, selectedSources, toggleSource } = useSelectedSources(sources);
   const [activeSourceId, setActiveSourceId] = useState<string>('');
@@ -33,6 +33,11 @@ export function AppShell() {
   );
   const { heroIndex, selectHero } = useHeroRotation(heroItems.length);
   const activeSource = selectedSources.find((source) => source.id === activeSourceId) ?? selectedSources[0];
+  const refreshStatus = refreshing
+    ? '正在检查更新...'
+    : refreshedAt
+      ? `内容更新于 ${formatUpdatedAtLabel(data?.updatedAt ?? '')} · 刚刚检查`
+      : `内容更新于 ${formatUpdatedAtLabel(data?.updatedAt ?? '')}`;
 
   if (loading) {
     return <LoadingState />;
@@ -51,7 +56,7 @@ export function AppShell() {
         </a>
         <div className="update-status">
           <span className="live-dot" />
-          <span>更新于 {formatUpdatedAtLabel(data.updatedAt)}</span>
+          <span>{refreshStatus}</span>
         </div>
         <div className="top-actions">
           <button

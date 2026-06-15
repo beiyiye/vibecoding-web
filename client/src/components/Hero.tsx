@@ -65,7 +65,9 @@ export function Hero({ items, activeIndex, onSelect }: HeroProps) {
               >
                 <button type="button" aria-label={`查看 ${item.title}`} onClick={() => handlePosterClick(index)} />
                 <div className="poster-info">
-                  <div className="poster-title">{item.title}</div>
+                  <a className="poster-link" href={item.url} target="_blank" rel="noreferrer" aria-label={`打开 ${item.title}`}>
+                    <span className="poster-title">{item.title}</span>
+                  </a>
                 </div>
               </article>
             ))
