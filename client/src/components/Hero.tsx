@@ -45,10 +45,16 @@ export function Hero({ items, activeIndex, onSelect }: HeroProps) {
         />
       </div>
       <div className="hero-inner">
-        <div className="banner-content load-rise">
+        <a
+          className="banner-content load-rise"
+          href={activeItem?.url ?? '#rank'}
+          target={activeItem?.url ? '_blank' : undefined}
+          rel={activeItem?.url ? 'noreferrer' : undefined}
+          aria-label={activeItem ? `打开 ${activeItem.title}` : '查看榜单'}
+        >
           <h1 className="banner-title">{activeItem?.title ?? '今日热搜 · AI/科技学习版'}</h1>
           <p className="banner-summary">{activeItem?.summary ?? '暂无可展示内容，请检查榜单数据。'}</p>
-        </div>
+        </a>
         <div className="poster-strip load-rise" ref={stripRef} aria-label="Hero 轮播条目">
           {items.length ? (
             items.map((item, index) => (

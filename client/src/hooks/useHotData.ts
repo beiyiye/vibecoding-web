@@ -1,20 +1,26 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { loadHotData } from '../api/hot';
 import type { HotPayload } from '../types/hot';
 
 export function useHotData() {
   const [data, setData] = useState<HotPayload | null>(null);
+  const dataRef = useRef<HotPayload | null>(null);
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchData = useCallback(() => {
+  const fetchData = useCallback((options: { refresh?: boolean } = {}) => {
     let active = true;
-    setLoading(true);
+    const hasData = Boolean(dataRef.current);
+    const startedAt = Date.now();
+    setLoading((current) => (hasData ? current : true));
+    setRefreshing(Boolean(hasData && options.refresh));
     setError(null);
 
-    loadHotData()
+    loadHotData({ refresh: options.refresh })
       .then((payload) => {
         if (!active) return;
+        dataRef.current = payload;
         setData(payload);
         setError(null);
       })
@@ -23,7 +29,18 @@ export function useHotData() {
         setError('榜单数据暂时不可用，请稍后重试');
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!active) return;
+        const finish = () => {
+          if (!active) return;
+          setLoading(false);
+          setRefreshing(false);
+        };
+        const remainingFeedbackMs = hasData && options.refresh ? Math.max(0, 500 - (Date.now() - startedAt)) : 0;
+        if (remainingFeedbackMs > 0) {
+          window.setTimeout(finish, remainingFeedbackMs);
+        } else {
+          finish();
+        }
       });
 
     return () => {
@@ -33,5 +50,7 @@ export function useHotData() {
 
   useEffect(() => fetchData(), [fetchData]);
 
-  return { data, loading, error, retry: fetchData };
+  const refresh = useCallback(() => fetchData({ refresh: true }), [fetchData]);
+
+  return { data, loading, refreshing, error, retry: refresh };
 }

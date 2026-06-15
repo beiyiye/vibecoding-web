@@ -186,10 +186,10 @@ a {
   left: 50%;
   z-index: 80;
   display: grid;
-  grid-template-columns: minmax(260px, auto) 1fr auto;
+  grid-template-columns: minmax(260px, auto) minmax(0, 1fr) auto;
   gap: 18px;
   align-items: center;
-  width: min(1410px, calc(100vw - 96px));
+  width: calc(100vw - 96px);
   min-height: 66px;
   padding: 8px 10px;
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -205,6 +205,7 @@ a {
   align-items: center;
   gap: 10px;
   min-width: 0;
+  max-width: 100%;
   padding: 0 8px;
   border-radius: 14px;
 }
@@ -307,6 +308,21 @@ a {
   color: #fff;
   background: rgba(59, 130, 246, 0.24);
   box-shadow: 0 8px 22px rgba(37, 99, 235, 0.2);
+}
+
+.action-btn:disabled {
+  cursor: wait;
+  opacity: 0.74;
+}
+
+.icon-action.is-refreshing svg {
+  animation: spin-refresh 760ms linear infinite;
+}
+
+@keyframes spin-refresh {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .tab:hover:not(.active) {
@@ -475,6 +491,13 @@ a {
   max-width: 720px;
   min-height: 260px;
   padding-top: 28px;
+  border-radius: 18px;
+}
+
+.banner-content:hover .banner-title {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
 }
 
 .banner-title {

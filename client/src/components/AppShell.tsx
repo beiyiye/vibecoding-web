@@ -14,7 +14,7 @@ import { RankList } from './RankList';
 import { SourceTabs } from './SourceTabs';
 
 export function AppShell() {
-  const { data, loading, error, retry } = useHotData();
+  const { data, loading, refreshing, error, retry } = useHotData();
   const sources = data?.sources ?? [];
   const { selectedSourceIds, selectedSources, toggleSource } = useSelectedSources(sources);
   const [activeSourceId, setActiveSourceId] = useState<string>('');
@@ -54,7 +54,15 @@ export function AppShell() {
           <span>更新于 {formatUpdatedAtLabel(data.updatedAt)}</span>
         </div>
         <div className="top-actions">
-          <button className="action-btn icon-action" type="button" aria-label="刷新榜单" onClick={retry} title="刷新榜单">
+          <button
+            className={`action-btn icon-action ${refreshing ? 'is-refreshing' : ''}`}
+            type="button"
+            aria-label="刷新榜单"
+            aria-busy={refreshing}
+            disabled={refreshing}
+            onClick={retry}
+            title="刷新榜单"
+          >
             <RefreshCw aria-hidden="true" size={18} />
           </button>
           <button
