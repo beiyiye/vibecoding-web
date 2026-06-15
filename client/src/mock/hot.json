@@ -1,0 +1,362 @@
+{
+  "updatedAt": "2026-06-06T08:00:00+08:00",
+  "sources": [
+    {
+      "id": "douyin",
+      "name": "抖音",
+      "type": "video",
+      "description": "短视频里的 AI 工具、产品和学习热点",
+      "sourceUrl": "https://www.douyin.com",
+      "items": [
+        {
+          "rank": 1,
+          "title": "AI 视频生成工具工作流：从脚本到成片",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 88,
+          "scoreBreakdown": { "impact": 27, "discussion": 25, "timeliness": 18, "sourceAuthority": 18 },
+          "tags": ["AI 视频", "创作工具"],
+          "audiences": ["AI 学习者", "独立开发者"],
+          "summary": "视频生成工具的端到端流程讨论升温，适合观察个人创作者和小团队如何把 AI 变成可交付内容。"
+        },
+        {
+          "rank": 2,
+          "title": "国产大模型 App 新功能密集更新",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 84,
+          "scoreBreakdown": { "impact": 25, "discussion": 24, "timeliness": 18, "sourceAuthority": 17 },
+          "tags": ["大模型", "产品更新"],
+          "audiences": ["AI 学习者"],
+          "summary": "多个大模型应用在搜索、写作和多模态能力上迭代，适合跟踪真实用户场景和产品差异。"
+        },
+        {
+          "rank": 3,
+          "title": "普通人用 AI 做副业的真实成本复盘",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 80,
+          "scoreBreakdown": { "impact": 23, "discussion": 24, "timeliness": 16, "sourceAuthority": 17 },
+          "tags": ["AI 副业", "商业验证"],
+          "audiences": ["独立开发者"],
+          "summary": "从账号、工具订阅、素材和交付周期拆解 AI 副业成本，比单纯展示收益更接近可验证经验。"
+        },
+        {
+          "rank": 4,
+          "title": "AI 办公自动化：把周报和会议纪要串起来",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 76,
+          "scoreBreakdown": { "impact": 22, "discussion": 21, "timeliness": 15, "sourceAuthority": 18 },
+          "tags": ["自动化", "办公效率"],
+          "audiences": ["AI 学习者"],
+          "summary": "办公自动化案例集中在会议、周报和知识库，适合作为低风险 AI 工作流练习题。"
+        },
+        {
+          "rank": 5,
+          "title": "AI 搜索回答不准时该怎么校验",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 72,
+          "scoreBreakdown": { "impact": 21, "discussion": 20, "timeliness": 14, "sourceAuthority": 17 },
+          "tags": ["AI 搜索", "可信度"],
+          "audiences": ["AI 学习者", "独立开发者"],
+          "summary": "校验 AI 搜索结果的讨论有现实意义，尤其适合建立引用、交叉验证和来源追踪习惯。"
+        },
+        {
+          "rank": 6,
+          "title": "AI 编程入门：从提示词到可运行页面",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 69,
+          "scoreBreakdown": { "impact": 20, "discussion": 19, "timeliness": 14, "sourceAuthority": 16 },
+          "tags": ["AI 编程", "入门教程"],
+          "audiences": ["AI 学习者"],
+          "summary": "面向新手的 AI 编程教程持续受关注，但仍要区分演示页面和可维护工程。"
+        },
+        {
+          "rank": 7,
+          "title": "用 AI 生成小红书封面和短视频脚本",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 66,
+          "scoreBreakdown": { "impact": 18, "discussion": 20, "timeliness": 14, "sourceAuthority": 14 },
+          "tags": ["内容运营", "AI 创作"],
+          "audiences": ["独立开发者"],
+          "summary": "内容运营场景足够具体，适合观察 AI 工具如何进入创作链路的细节。"
+        },
+        {
+          "rank": 8,
+          "title": "本地部署开源模型到底需要什么配置",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 63,
+          "scoreBreakdown": { "impact": 18, "discussion": 17, "timeliness": 12, "sourceAuthority": 16 },
+          "tags": ["本地模型", "开源"],
+          "audiences": ["独立开发者"],
+          "summary": "本地模型部署门槛是常见误区，配置、显存和推理速度都值得在动手前核对。"
+        },
+        {
+          "rank": 9,
+          "title": "AI 数字人带货案例拆解",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 60,
+          "scoreBreakdown": { "impact": 17, "discussion": 18, "timeliness": 12, "sourceAuthority": 13 },
+          "tags": ["数字人", "电商"],
+          "audiences": ["AI 学习者"],
+          "summary": "数字人案例有传播热度，但需要谨慎区分技术展示、合规风险和真实转化。"
+        },
+        {
+          "rank": 10,
+          "title": "提示词模板合集是否还值得收藏",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 57,
+          "scoreBreakdown": { "impact": 15, "discussion": 17, "timeliness": 11, "sourceAuthority": 14 },
+          "tags": ["提示词", "学习方法"],
+          "audiences": ["AI 学习者"],
+          "summary": "提示词合集依然适合入门，但长期价值取决于是否能转化成稳定工作流。"
+        }
+      ]
+    },
+    {
+      "id": "bilibili",
+      "name": "B站",
+      "type": "video",
+      "description": "中长视频里的 AI 教程、测评和工程实践",
+      "sourceUrl": "https://www.bilibili.com",
+      "items": [
+        {
+          "rank": 1,
+          "title": "从零搭建 RAG 知识库：检索比模型更重要",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 86,
+          "scoreBreakdown": { "impact": 27, "discussion": 23, "timeliness": 17, "sourceAuthority": 19 },
+          "tags": ["RAG", "工程实践"],
+          "audiences": ["独立开发者", "AI 学习者"],
+          "summary": "RAG 仍是落地 AI 应用的高频路线，重点从炫技转向数据质量、评估和维护。"
+        },
+        {
+          "rank": 2,
+          "title": "AI IDE 横评：Cursor、Codex 与 Claude Code 怎么选",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 83,
+          "scoreBreakdown": { "impact": 25, "discussion": 24, "timeliness": 17, "sourceAuthority": 17 },
+          "tags": ["AI 编程", "工具测评"],
+          "audiences": ["独立开发者"],
+          "summary": "AI 编程工具进入多工具并行阶段，横评有助于理解不同上下文、代理能力和成本差异。"
+        },
+        {
+          "rank": 3,
+          "title": "大模型评测为什么不能只看跑分",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 79,
+          "scoreBreakdown": { "impact": 23, "discussion": 22, "timeliness": 16, "sourceAuthority": 18 },
+          "tags": ["模型评测", "可信度"],
+          "audiences": ["AI 学习者"],
+          "summary": "评测方法的讨论能帮助学习者避开榜单迷信，转向任务、样本和稳定性判断。"
+        },
+        {
+          "rank": 4,
+          "title": "AI Agent 项目结构拆解：规划、工具和记忆",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 75,
+          "scoreBreakdown": { "impact": 22, "discussion": 20, "timeliness": 15, "sourceAuthority": 18 },
+          "tags": ["AI Agent", "架构"],
+          "audiences": ["独立开发者"],
+          "summary": "Agent 应用从概念走向工程，需要关注工具调用边界、状态管理和失败恢复。"
+        },
+        {
+          "rank": 5,
+          "title": "开源语音模型在中文场景的表现复盘",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 72,
+          "scoreBreakdown": { "impact": 21, "discussion": 19, "timeliness": 14, "sourceAuthority": 18 },
+          "tags": ["语音模型", "开源"],
+          "audiences": ["AI 学习者", "独立开发者"],
+          "summary": "语音输入和转写仍是 AI 产品的重要入口，中文效果、延迟和部署成本都值得关注。"
+        },
+        {
+          "rank": 6,
+          "title": "用 Vite 和 Express 做一个 AI 信息看板",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 69,
+          "scoreBreakdown": { "impact": 20, "discussion": 17, "timeliness": 14, "sourceAuthority": 18 },
+          "tags": ["前后端", "MVP"],
+          "audiences": ["独立开发者"],
+          "summary": "小型前后端分离项目适合练习 API 契约、部署和数据维护，是独立开发者常见起点。"
+        },
+        {
+          "rank": 7,
+          "title": "AI 绘图模型风格一致性怎么控制",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 66,
+          "scoreBreakdown": { "impact": 18, "discussion": 18, "timeliness": 13, "sourceAuthority": 17 },
+          "tags": ["AI 绘图", "设计"],
+          "audiences": ["AI 学习者"],
+          "summary": "风格一致性是生成式视觉落地的关键问题，适合关注提示词、参考图和后期筛选流程。"
+        },
+        {
+          "rank": 8,
+          "title": "AI 产品的信任提示应该怎么设计",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 64,
+          "scoreBreakdown": { "impact": 18, "discussion": 17, "timeliness": 12, "sourceAuthority": 17 },
+          "tags": ["AI 产品", "UX"],
+          "audiences": ["独立开发者", "AI 学习者"],
+          "summary": "解释来源、限制和人工审核能降低误解，适合和本项目的页脚与评分口径互相对照。"
+        },
+        {
+          "rank": 9,
+          "title": "个人知识库如何接入大模型",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 61,
+          "scoreBreakdown": { "impact": 17, "discussion": 16, "timeliness": 12, "sourceAuthority": 16 },
+          "tags": ["知识管理", "大模型"],
+          "audiences": ["AI 学习者"],
+          "summary": "个人知识库与 AI 结合仍有长期需求，但要关注数据整理成本和检索质量。"
+        },
+        {
+          "rank": 10,
+          "title": "低代码 AI 自动化适合哪些小团队",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 58,
+          "scoreBreakdown": { "impact": 16, "discussion": 15, "timeliness": 11, "sourceAuthority": 16 },
+          "tags": ["低代码", "自动化"],
+          "audiences": ["独立开发者"],
+          "summary": "低代码自动化适合验证流程价值，但复杂业务仍需要明确权限、错误和维护责任。"
+        }
+      ]
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "type": "video",
+      "description": "海外 AI 产品、开发者和创业讨论",
+      "sourceUrl": "https://www.youtube.com",
+      "items": [
+        {
+          "rank": 1,
+          "title": "Building a SaaS with AI coding agents in one weekend",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 87,
+          "scoreBreakdown": { "impact": 27, "discussion": 24, "timeliness": 17, "sourceAuthority": 19 },
+          "tags": ["AI 编程", "SaaS"],
+          "audiences": ["独立开发者"],
+          "summary": "海外独立开发者视角强，适合观察 AI 编程如何改变 MVP 速度与产品验证方式。"
+        },
+        {
+          "rank": 2,
+          "title": "Open source AI tools every developer should watch",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 84,
+          "scoreBreakdown": { "impact": 26, "discussion": 22, "timeliness": 17, "sourceAuthority": 19 },
+          "tags": ["开源项目", "开发工具"],
+          "audiences": ["独立开发者", "AI 学习者"],
+          "summary": "开源 AI 工具生态变化快，适合筛选后续可接入 GitHub Trending 的候选方向。"
+        },
+        {
+          "rank": 3,
+          "title": "The new workflow for AI product prototyping",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 79,
+          "scoreBreakdown": { "impact": 23, "discussion": 21, "timeliness": 16, "sourceAuthority": 19 },
+          "tags": ["产品原型", "AI 协作"],
+          "audiences": ["AI 学习者", "独立开发者"],
+          "summary": "AI 原型工作流正在从单次生成转向多轮设计、验证和实现协同，值得产品实践者跟进。"
+        },
+        {
+          "rank": 4,
+          "title": "RAG apps are harder than demos suggest",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 76,
+          "scoreBreakdown": { "impact": 24, "discussion": 18, "timeliness": 15, "sourceAuthority": 19 },
+          "tags": ["RAG", "工程实践"],
+          "audiences": ["独立开发者"],
+          "summary": "指出真实应用里的评估、延迟和数据维护问题，能帮助避免只看 Demo 的乐观偏差。"
+        },
+        {
+          "rank": 5,
+          "title": "AI newsletters and personal research dashboards",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 72,
+          "scoreBreakdown": { "impact": 20, "discussion": 19, "timeliness": 14, "sourceAuthority": 19 },
+          "tags": ["资讯聚合", "研究工作流"],
+          "audiences": ["AI 学习者"],
+          "summary": "个人研究看板是本项目的长期可参考形态，尤其是从榜单转向工作台的可能性。"
+        },
+        {
+          "rank": 6,
+          "title": "How founders use AI to validate product ideas",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 69,
+          "scoreBreakdown": { "impact": 21, "discussion": 16, "timeliness": 14, "sourceAuthority": 18 },
+          "tags": ["创业", "产品验证"],
+          "audiences": ["独立开发者"],
+          "summary": "AI 在需求验证、访谈整理和原型测试中的角色越来越明确，适合独立开发者参考。"
+        },
+        {
+          "rank": 7,
+          "title": "Local LLM setup for beginners",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 66,
+          "scoreBreakdown": { "impact": 18, "discussion": 17, "timeliness": 13, "sourceAuthority": 18 },
+          "tags": ["本地模型", "入门教程"],
+          "audiences": ["AI 学习者"],
+          "summary": "本地 LLM 教程稳定有需求，但需要结合最新工具链验证，避免过时安装步骤。"
+        },
+        {
+          "rank": 8,
+          "title": "Designing trust signals for AI products",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 64,
+          "scoreBreakdown": { "impact": 18, "discussion": 16, "timeliness": 12, "sourceAuthority": 18 },
+          "tags": ["AI 产品", "可信度"],
+          "audiences": ["独立开发者", "AI 学习者"],
+          "summary": "可信提示、来源说明和人工审核机制与 AI 产品体验密切相关，也能指导本看板设计。"
+        },
+        {
+          "rank": 9,
+          "title": "What changed in AI search this month",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 61,
+          "scoreBreakdown": { "impact": 17, "discussion": 16, "timeliness": 12, "sourceAuthority": 16 },
+          "tags": ["AI 搜索", "行业趋势"],
+          "audiences": ["AI 学习者"],
+          "summary": "月度趋势总结适合快速建立方向感，但仍需要核对引用来源和发布时间。"
+        },
+        {
+          "rank": 10,
+          "title": "No-code AI automation for small teams",
+          "url": "#待补充",
+          "itemType": "video",
+          "score": 57,
+          "scoreBreakdown": { "impact": 15, "discussion": 15, "timeliness": 11, "sourceAuthority": 16 },
+          "tags": ["自动化", "小团队"],
+          "audiences": ["独立开发者"],
+          "summary": "无代码 AI 自动化落地场景清晰，但需要区分演示流程和真实维护成本。"
+        }
+      ]
+    }
+  ]
+}

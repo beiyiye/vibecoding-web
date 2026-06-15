@@ -1,0 +1,670 @@
+﻿{
+    "updatedAt":  "2026-06-06T08:00:00+08:00",
+    "sources":  [
+                    {
+                        "id":  "douyin",
+                        "name":  "抖音",
+                        "type":  "video",
+                        "description":  "短视频里的 AI 工具、产品和学习热点",
+                        "sourceUrl":  "https://www.douyin.com",
+                        "items":  [
+                                      {
+                                          "rank":  1,
+                                          "title":  "剪映 AI 视频生成工作流：从脚本到成片",
+                                          "url":  "https://www.douyin.com/search/%E5%89%AA%E6%98%A0%20AI%20%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90%20%E6%95%99%E7%A8%8B",
+                                          "itemType":  "video",
+                                          "score":  88,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  27,
+                                                                 "discussion":  25,
+                                                                 "timeliness":  18,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "AI 视频",
+                                                       "剪映"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者",
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "以剪映和 AI 视频生成教程为入口，适合观察短视频创作者如何把脚本、画面和成片流程串起来。"
+                                      },
+                                      {
+                                          "rank":  2,
+                                          "title":  "豆包 / Kimi / DeepSeek 等国产大模型 App 功能更新",
+                                          "url":  "https://www.douyin.com/search/%E8%B1%86%E5%8C%85%20Kimi%20DeepSeek%20AI%E5%B7%A5%E5%85%B7",
+                                          "itemType":  "video",
+                                          "score":  84,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  25,
+                                                                 "discussion":  24,
+                                                                 "timeliness":  18,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "大模型",
+                                                       "产品更新"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "聚焦国产大模型 App 的功能更新和使用场景，适合跟踪国内 AI 产品迭代。"
+                                      },
+                                      {
+                                          "rank":  3,
+                                          "title":  "普通人用 AI 工具做副业的成本复盘",
+                                          "url":  "https://www.douyin.com/search/AI%E5%B7%A5%E5%85%B7%20%E5%89%AF%E4%B8%9A%20%E6%88%90%E6%9C%AC%E5%A4%8D%E7%9B%98",
+                                          "itemType":  "video",
+                                          "score":  80,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  23,
+                                                                 "discussion":  24,
+                                                                 "timeliness":  16,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "AI 副业",
+                                                       "商业验证"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "从工具订阅、素材、交付和获客成本看 AI 副业，更适合做商业验证而不是盲目跟风。"
+                                      },
+                                      {
+                                          "rank":  4,
+                                          "title":  "AI 办公自动化：周报、会议纪要和表格整理",
+                                          "url":  "https://www.douyin.com/search/AI%E5%8A%9E%E5%85%AC%E8%87%AA%E5%8A%A8%E5%8C%96%20%E5%91%A8%E6%8A%A5%20%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81",
+                                          "itemType":  "video",
+                                          "score":  76,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  22,
+                                                                 "discussion":  21,
+                                                                 "timeliness":  15,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "办公自动化",
+                                                       "AI 工具"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "关注周报、会议纪要和表格整理等高频办公场景，适合判断 AI 工具的实际省时价值。"
+                                      },
+                                      {
+                                          "rank":  5,
+                                          "title":  "AI 搜索和回答校验：如何避免一本正经地胡说",
+                                          "url":  "https://www.douyin.com/search/AI%E6%90%9C%E7%B4%A2%20%E6%A0%A1%E9%AA%8C%20%E5%B7%A5%E5%85%B7",
+                                          "itemType":  "video",
+                                          "score":  72,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  21,
+                                                                 "discussion":  20,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "AI 搜索",
+                                                       "可信度"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者",
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "围绕 AI 搜索结果校验、引用来源和交叉验证展开，适合建立信息判断习惯。"
+                                      },
+                                      {
+                                          "rank":  6,
+                                          "title":  "AI 编程入门：从提示词到可运行页面",
+                                          "url":  "https://www.douyin.com/search/AI%E7%BC%96%E7%A8%8B%20Cursor%20%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B",
+                                          "itemType":  "video",
+                                          "score":  69,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  20,
+                                                                 "discussion":  19,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "AI 编程",
+                                                       "Cursor"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "以 Cursor 和 AI 编程入门教程为入口，适合学习从提示词到页面实现的基础流程。"
+                                      },
+                                      {
+                                          "rank":  7,
+                                          "title":  "用 AI 生成短视频脚本和封面素材",
+                                          "url":  "https://www.douyin.com/search/AI%20%E7%9F%AD%E8%A7%86%E9%A2%91%E8%84%9A%E6%9C%AC%20%E5%B0%81%E9%9D%A2%E7%94%9F%E6%88%90",
+                                          "itemType":  "video",
+                                          "score":  66,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  20,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  14
+                                                             },
+                                          "tags":  [
+                                                       "内容运营",
+                                                       "AI 创作"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "关注短视频脚本、封面和素材生成流程，适合内容运营场景的工具选型。"
+                                      },
+                                      {
+                                          "rank":  8,
+                                          "title":  "本地部署开源模型需要哪些电脑配置",
+                                          "url":  "https://www.douyin.com/search/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2%20%E5%BC%80%E6%BA%90%E5%A4%A7%E6%A8%A1%E5%9E%8B%20%E9%85%8D%E7%BD%AE",
+                                          "itemType":  "video",
+                                          "score":  63,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  17,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "本地模型",
+                                                       "开源"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "围绕显卡、内存、模型大小和部署工具展开，适合评估本地模型学习成本。"
+                                      },
+                                      {
+                                          "rank":  9,
+                                          "title":  "AI 数字人和虚拟主播工具案例拆解",
+                                          "url":  "https://www.douyin.com/search/AI%E6%95%B0%E5%AD%97%E4%BA%BA%20%E8%99%9A%E6%8B%9F%E4%B8%BB%E6%92%AD%20%E5%B7%A5%E5%85%B7",
+                                          "itemType":  "video",
+                                          "score":  60,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  17,
+                                                                 "discussion":  18,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  13
+                                                             },
+                                          "tags":  [
+                                                       "数字人",
+                                                       "AI 工具"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "从数字人生成、配音和直播工具看 AI 内容生产链路，适合关注电商和内容运营的人。"
+                                      },
+                                      {
+                                          "rank":  10,
+                                          "title":  "提示词模板和工作流：哪些值得收藏",
+                                          "url":  "https://www.douyin.com/search/AI%E6%8F%90%E7%A4%BA%E8%AF%8D%20%E6%A8%A1%E6%9D%BF%20%E5%B7%A5%E4%BD%9C%E6%B5%81",
+                                          "itemType":  "video",
+                                          "score":  57,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  15,
+                                                                 "discussion":  17,
+                                                                 "timeliness":  11,
+                                                                 "sourceAuthority":  14
+                                                             },
+                                          "tags":  [
+                                                       "提示词",
+                                                       "学习方法"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "不是盲目收藏模板，而是观察提示词如何和具体任务、工具链、输出校验结合。"
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "bilibili",
+                        "name":  "B站",
+                        "type":  "video",
+                        "description":  "中长视频里的 AI 教程、测评和工程实践",
+                        "sourceUrl":  "https://www.bilibili.com",
+                        "items":  [
+                                      {
+                                          "rank":  1,
+                                          "title":  "普通人也可以看的 AI 编程指南 | Cursor 教程",
+                                          "url":  "https://www.bilibili.com/video/BV1yorUYWEGD",
+                                          "itemType":  "video",
+                                          "score":  86,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  27,
+                                                                 "discussion":  23,
+                                                                 "timeliness":  17,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "AI 编程",
+                                                       "Cursor"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者",
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "面向普通用户的 Cursor 使用教程，适合理解 AI 编程工具的基本工作流。"
+                                      },
+                                      {
+                                          "rank":  2,
+                                          "title":  "DeepSeek + Cursor + Devbox 项目开发部署实战",
+                                          "url":  "https://www.bilibili.com/video/BV1ig9jYUERk",
+                                          "itemType":  "video",
+                                          "score":  83,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  25,
+                                                                 "discussion":  24,
+                                                                 "timeliness":  17,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "AI 编程",
+                                                       "项目实战"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "从设计、开发、测试到部署串起 AI 辅助开发流程，适合独立开发者学习端到端实践。"
+                                      },
+                                      {
+                                          "rank":  3,
+                                          "title":  "Cursor 保姆级使用教程：新手友好的 AI 编程工具",
+                                          "url":  "https://www.bilibili.com/video/BV1WBG9zgECp",
+                                          "itemType":  "video",
+                                          "score":  79,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  23,
+                                                                 "discussion":  22,
+                                                                 "timeliness":  16,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "AI 工具",
+                                                       "Cursor"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "聚焦 Cursor 的基础操作和使用场景，适合刚开始接触 AI 编程工具的学习者。"
+                                      },
+                                      {
+                                          "rank":  4,
+                                          "title":  "零基础玩转 RAG：从入门到实战打造专属知识库 AI",
+                                          "url":  "https://www.bilibili.com/video/BV1hMMuzEEVe",
+                                          "itemType":  "video",
+                                          "score":  75,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  22,
+                                                                 "discussion":  20,
+                                                                 "timeliness":  15,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "RAG",
+                                                       "知识库"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "RAG 入门与实战教程，适合理解检索、知识库和大模型应用之间的关系。"
+                                      },
+                                      {
+                                          "rank":  5,
+                                          "title":  "DeepSeek + RAGFlow 构建个人知识库",
+                                          "url":  "https://www.bilibili.com/video/BV1WiP2ezE5a",
+                                          "itemType":  "video",
+                                          "score":  72,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  21,
+                                                                 "discussion":  19,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "RAG",
+                                                       "DeepSeek"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者",
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "本地或半本地知识库搭建案例，适合关注个人知识管理和 AI 检索应用。"
+                                      },
+                                      {
+                                          "rank":  6,
+                                          "title":  "大模型教程：Transformer、RAG、Agent 智能体搭建",
+                                          "url":  "https://www.bilibili.com/video/BV1cMSjYjEDK",
+                                          "itemType":  "video",
+                                          "score":  69,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  20,
+                                                                 "discussion":  17,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "大模型",
+                                                       "AI Agent"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "覆盖大模型基础、RAG 和 Agent 的系统教程，适合建立完整技术路线认知。"
+                                      },
+                                      {
+                                          "rank":  7,
+                                          "title":  "LangChain 从入门到实战：大模型应用开发",
+                                          "url":  "https://www.bilibili.com/video/BV1nDMJzbEGm",
+                                          "itemType":  "video",
+                                          "score":  66,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  18,
+                                                                 "timeliness":  13,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "LangChain",
+                                                       "大模型应用"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "面向大模型应用开发的 LangChain 教程，适合后续扩展 AI 工具链和业务应用。"
+                                      },
+                                      {
+                                          "rank":  8,
+                                          "title":  "AI智能体搭建教程：MCP、A2A 与 Agent 源码实战",
+                                          "url":  "https://www.bilibili.com/video/BV1mtDEYPEDg",
+                                          "itemType":  "video",
+                                          "score":  64,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  17,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  17
+                                                             },
+                                          "tags":  [
+                                                       "AI Agent",
+                                                       "MCP"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者",
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "围绕智能体工程实践展开，适合关注 Agent、工具调用和多协议协作的开发者。"
+                                      },
+                                      {
+                                          "rank":  9,
+                                          "title":  "Stable Diffusion 整合包发布：三分钟入门 AI 绘画",
+                                          "url":  "https://www.bilibili.com/video/BV1iM4y1y7oA",
+                                          "itemType":  "video",
+                                          "score":  61,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  17,
+                                                                 "discussion":  16,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "AI 绘画",
+                                                       "Stable Diffusion"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "Stable Diffusion 工具链入门内容，适合了解本地 AI 绘画环境和基础工作流。"
+                                      },
+                                      {
+                                          "rank":  10,
+                                          "title":  "Stable Diffusion + ComfyUI 初学者教程",
+                                          "url":  "https://www.bilibili.com/video/BV18Z4y1C7kk",
+                                          "itemType":  "video",
+                                          "score":  58,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  16,
+                                                                 "discussion":  15,
+                                                                 "timeliness":  11,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "AI 绘画",
+                                                       "ComfyUI"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "面向初学者的 SD 与 ComfyUI 教程，适合了解节点式 AI 绘画工作流。"
+                                      }
+                                  ]
+                    },
+                    {
+                        "id":  "youtube",
+                        "name":  "YouTube",
+                        "type":  "video",
+                        "description":  "海外 AI 产品、开发者和创业讨论",
+                        "sourceUrl":  "https://www.youtube.com",
+                        "items":  [
+                                      {
+                                          "rank":  1,
+                                          "title":  "How I Ship SaaS With Autonomous AI Coding Agents",
+                                          "url":  "https://www.youtube.com/watch?v=lXKlFlDFFMc",
+                                          "itemType":  "video",
+                                          "score":  87,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  27,
+                                                                 "discussion":  24,
+                                                                 "timeliness":  17,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "AI 编程",
+                                                       "SaaS"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "围绕 AI coding agents 做 SaaS 原型，适合观察独立开发者如何压缩产品验证周期。"
+                                      },
+                                      {
+                                          "rank":  2,
+                                          "title":  "I Tried Every AI Coding Agent... Here's My Setup",
+                                          "url":  "https://www.youtube.com/watch?v=zgxorh9LhiE",
+                                          "itemType":  "video",
+                                          "score":  84,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  26,
+                                                                 "discussion":  22,
+                                                                 "timeliness":  17,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "开源项目",
+                                                       "开发工具"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者",
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "关注开发者可用的开源 AI 工具，适合补充工具箱和后续项目选型。"
+                                      },
+                                      {
+                                          "rank":  3,
+                                          "title":  "Building an AI Agent SaaS with Lovable",
+                                          "url":  "https://www.youtube.com/watch?v=Z7iOmxX8EFo",
+                                          "itemType":  "video",
+                                          "score":  79,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  23,
+                                                                 "discussion":  21,
+                                                                 "timeliness":  16,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "产品原型",
+                                                       "AI 协作"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者",
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "从想法、原型、代码和测试串起 AI 产品工作流，适合独立开发者和产品学习者。"
+                                      },
+                                      {
+                                          "rank":  4,
+                                          "title":  "Complete RAG Crash Course With LangChain",
+                                          "url":  "https://www.youtube.com/watch?v=o126p1QN_RI",
+                                          "itemType":  "video",
+                                          "score":  76,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  24,
+                                                                 "discussion":  18,
+                                                                 "timeliness":  15,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "RAG",
+                                                       "工程实践"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "RAG 从 demo 到生产会遇到数据质量、评估、延迟和维护问题，值得重点学习。"
+                                      },
+                                      {
+                                          "rank":  5,
+                                          "title":  "Python AI Tutorial from a LangChain Engineer",
+                                          "url":  "https://www.youtube.com/watch?v=sVcwVQRHIc8",
+                                          "itemType":  "video",
+                                          "score":  72,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  20,
+                                                                 "discussion":  19,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  19
+                                                             },
+                                          "tags":  [
+                                                       "资讯聚合",
+                                                       "研究工作流"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "和本项目方向接近，适合观察如何把信息源、摘要和看板组合成个人研究系统。"
+                                      },
+                                      {
+                                          "rank":  6,
+                                          "title":  "How to Build Your Own AI Business: The Complete Roadmap",
+                                          "url":  "https://www.youtube.com/watch?v=vpO5afs8IgY",
+                                          "itemType":  "video",
+                                          "score":  69,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  21,
+                                                                 "discussion":  16,
+                                                                 "timeliness":  14,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "创业",
+                                                       "产品验证"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "关注创业者如何用 AI 做调研、原型和用户验证，适合判断 AI 工具的商业落地价值。"
+                                      },
+                                      {
+                                          "rank":  7,
+                                          "title":  "What is RAG? Build a Local AI Agent with LangChain + Ollama",
+                                          "url":  "https://www.youtube.com/watch?v=4PhVS4VpEbA",
+                                          "itemType":  "video",
+                                          "score":  66,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  17,
+                                                                 "timeliness":  13,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "本地模型",
+                                                       "入门教程"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "本地 LLM 入门内容，适合了解模型运行环境、硬件要求和隐私场景。"
+                                      },
+                                      {
+                                          "rank":  8,
+                                          "title":  "Claude Code Tutorial: Add AI to Your SaaS App",
+                                          "url":  "https://www.youtube.com/watch?v=MG9K1odJgw0",
+                                          "itemType":  "video",
+                                          "score":  64,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  18,
+                                                                 "discussion":  16,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  18
+                                                             },
+                                          "tags":  [
+                                                       "AI 产品",
+                                                       "可信度"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者",
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "关注 AI 产品如何表达限制、来源和不确定性，和本项目的人工审核声明直接相关。"
+                                      },
+                                      {
+                                          "rank":  9,
+                                          "title":  "Build a Full Stack Project with Cursor AI",
+                                          "url":  "https://www.youtube.com/watch?v=fRTECEtMW74",
+                                          "itemType":  "video",
+                                          "score":  61,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  17,
+                                                                 "discussion":  16,
+                                                                 "timeliness":  12,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "AI 搜索",
+                                                       "行业趋势"
+                                                   ],
+                                          "audiences":  [
+                                                            "AI 学习者"
+                                                        ],
+                                          "summary":  "追踪 AI 搜索产品变化，适合观察搜索、引用和答案可信度的发展趋势。"
+                                      },
+                                      {
+                                          "rank":  10,
+                                          "title":  "ComfyUI in 20 Minutes: Beginner Guide",
+                                          "url":  "https://www.youtube.com/watch?v=6dXpgL1-YdM",
+                                          "itemType":  "video",
+                                          "score":  57,
+                                          "scoreBreakdown":  {
+                                                                 "impact":  15,
+                                                                 "discussion":  15,
+                                                                 "timeliness":  11,
+                                                                 "sourceAuthority":  16
+                                                             },
+                                          "tags":  [
+                                                       "自动化",
+                                                       "小团队"
+                                                   ],
+                                          "audiences":  [
+                                                            "独立开发者"
+                                                        ],
+                                          "summary":  "小团队低代码和自动化场景，适合评估 AI 工作流工具的真实效率。"
+                                      }
+                                  ]
+                    }
+                ]
+}

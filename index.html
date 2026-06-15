@@ -379,7 +379,6 @@
 
     .hero {
       position: relative;
-      min-height: 100dvh;
       margin: -18px 0 0;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
@@ -439,9 +438,9 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      min-height: 100dvh;
-      padding: 110px 60px 42px;
+      grid-template-rows: auto auto;
+      gap: 34px;
+      padding: 112px 60px 34px;
     }
 
     .banner-content {
@@ -477,11 +476,15 @@
     }
 
     .banner-title {
+      display: -webkit-box;
       margin: 0;
+      overflow: hidden;
       font-size: clamp(34px, 5.4vw, 70px);
       line-height: 1.03;
       letter-spacing: 0;
       text-shadow: 0 12px 32px rgba(0,0,0,0.42);
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
     }
 
     .banner-title.is-revealing {
@@ -491,9 +494,12 @@
     .banner-summary {
       max-width: 680px;
       margin: 20px 0 0;
+      overflow: hidden;
       color: rgba(255,255,255,0.82);
       font-size: 16px;
       line-height: 1.75;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
 
     .banner-summary.is-revealing {
@@ -1150,8 +1156,7 @@
       .brand { width: auto; }
       .update-status { display: none; }
 
-      .hero { min-height: 100dvh; }
-      .hero-inner { min-height: 100dvh; padding: 98px 22px 30px; }
+      .hero-inner { padding: 98px 22px 30px; }
       .banner-content { min-height: 300px; }
       .poster-strip { grid-template-columns: repeat(9, 128px); }
       .content { margin-top: 0; }
@@ -1167,8 +1172,8 @@
       .content { padding: 24px 14px 0; }
       .action-btn { min-height: 42px; padding: 0 12px; }
       .custom-popover { right: 0; width: min(320px, calc(100vw - 28px)); }
-      .hero { margin: -12px 0 0; min-height: 100dvh; }
-      .hero-inner { min-height: 100dvh; padding: 88px 18px 22px; }
+      .hero { margin: -12px 0 0; }
+      .hero-inner { padding: 88px 18px 22px; }
       .banner-content { min-height: 310px; }
       .banner-title { font-size: 36px; }
       .banner-summary { font-size: 14px; }
@@ -1576,7 +1581,6 @@
                   <span class="external">↗</span>
                 </div>
                 <div class="tags">
-                  <span class="tag type">${item.itemType}</span>
                   ${item.tags.map(tag => `<span class="tag">${tag}</span>`).join("")}
                 </div>
               </div>
